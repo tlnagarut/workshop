@@ -574,6 +574,7 @@ def page(t):
 </div>
 </footer>
 <script>{SCRIPT}</script>
+<script data-goatcounter="https://tlnagarut.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
 """
