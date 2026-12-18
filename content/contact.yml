@@ -55,6 +55,23 @@ instagramHandle: "@tlnagarut"
 googleProfile: "https://g.page/r/CcYkyeoM5P81EBE"
 googleMaps: "https://www.google.com/maps?cid=3891079347201189062"
 
+# Opening hours (owner, Oct 2026). Given to Google in the business data —
+# keep them the same as on the Google Business Profile.
+hours:
+  - days: Sunday, Monday, Tuesday, Wednesday, Thursday
+    opens: "09:00"
+    closes: "18:00"
+  - days: Friday
+    opens: "09:00"
+    closes: "14:00"
+
+# Where we deliver and install (owner: "Haifa and the north"). Given to
+# Google in the business data. Not shown on project entries.
+areaServed:
+  - Haifa
+  - Haifa District
+  - Northern District
+
 # The site's public web address (used for links shared on social media, for
 # Google, sitemap.xml and robots.txt). Keep the slash at the end.
 siteUrl: "https://tlnagarut.co.il/"

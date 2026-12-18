@@ -50,7 +50,10 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "LocalBusiness",
+      "@type": [
+        "LocalBusiness",
+        "HomeAndConstructionBusiness"
+      ],
       "@id": "https://tlnagarut.co.il/#business",
       "name": "TLnagarut",
       "alternateName": "TL נגרות",
@@ -70,6 +73,42 @@
         "name": "Tomas Janulionis"
       },
       "hasMap": "https://www.google.com/maps?cid=3891079347201189062",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "14:00"
+        }
+      ],
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Haifa"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Haifa District"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Northern District"
+        }
+      ],
       "sameAs": [
         "https://www.instagram.com/tlnagarut/",
         "https://www.google.com/maps?cid=3891079347201189062"
@@ -178,12 +217,12 @@
           <div class="tape"></div>
         </div></div>
         <div class="svc__rail" tabindex="0" aria-label="Услуги, можно листать в сторону">
-          <a class="svc__card frame svc__card--big" href="projects.html#house-2017" data-reveal style="--i:0">
+          <a class="svc__card frame svc__card--big" href="kitchens.html" data-reveal style="--i:0">
             <div class="svc__img" data-drift><img src="../assets/projects/house-2017/tiles/25-kitchen-island-tall-cabinets.jpg" srcset="../assets/projects/house-2017/tiles/25-kitchen-island-tall-cabinets.jpg 800w, ../assets/projects/house-2017/25-kitchen-island-tall-cabinets.jpg 2000w" sizes="(min-width: 1024px) 600px, 80vw" width="2000" height="1973" loading="lazy" decoding="async" alt="Проект дома, 2017" /></div>
             <span class="svc__chip" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chip-r"/></svg></span>
             <div class="svc__txt"><h3>Кухни и шкафы</h3><p>Кухни и шкафы на заказ, точно по размеру. Плиты раскраиваются и кромкуются в нашей мастерской и комплектуются ящиками и фурнитурой Blum.</p></div>
           </a>
-          <a class="svc__card frame svc__card--wide" href="projects.html#wardrobe-wall-2026" data-reveal style="--i:1">
+          <a class="svc__card frame svc__card--wide" href="wardrobes.html" data-reveal style="--i:1">
             <div class="svc__img" data-drift><img src="../assets/projects/wardrobe-wall-2026/tiles/01-wardrobe-wall-tv-niche.jpg" srcset="../assets/projects/wardrobe-wall-2026/tiles/01-wardrobe-wall-tv-niche.jpg 800w, ../assets/projects/wardrobe-wall-2026/01-wardrobe-wall-tv-niche.jpg 1500w" sizes="(min-width: 1024px) 300px, 80vw" width="1500" height="2000" loading="lazy" decoding="async" alt="Стена шкафов" /></div>
             <span class="svc__chip" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chip-r"/></svg></span>
             <div class="svc__txt"><h3>Шкафы и гардеробные</h3><p>Шкафы от пола до потолка с открытой нишей под телевизор и высокий шкаф для прачечной.</p></div>
@@ -402,6 +441,8 @@
         <div><h2 class="ftr__h">На сайте</h2><ul class="ftr__list">
           <li><a href="#about">О нас</a></li>
           <li><a href="#services">Услуги</a></li>
+          <li><a href="kitchens.html">Кухни на заказ</a></li>
+          <li><a href="wardrobes.html">Встроенные шкафы</a></li>
           <li><a href="projects.html">Проекты</a></li>
           <li><a href="workshop.html">Мастерская</a></li>
           <li><a href="in-the-workshop.html">В мастерской</a></li>
@@ -410,7 +451,7 @@
       </div>
       <div class="wrap ftr__base muted">
         <span>© <span class="num">2026</span> TLnagarut · Все права защищены · Сделано в Хайфе</span>
-        <span class="footer-build">Обновлено <span class="num">2026.12.01 14:37</span></span>
+        <span class="footer-build">Обновлено <span class="num">2026.12.18 08:08</span></span>
       </div>
     </footer>
     <div class="dock" data-fab><a class="dock__wa" href="https://wa.me/972533822875?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%BF%D1%80%D0%BE%D1%81%D0%B8%D1%82%D1%8C%20%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B5.%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D1%8E%20%D1%84%D0%BE%D1%82%D0%BE." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg><span>Отправить фото в WhatsApp</span></a><a class="dock__call" href="tel:+972533822875"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span class="sr-only">Позвонить Томасу, 053-382-2875</span></a></div>
