@@ -205,3 +205,5 @@ output is committed.) Keep
 ## Preview
 - in VS Code: right click on `index.html` -> `Open in Integrated Browser`
 - in Terminal: `./preview.sh` (opens index.html directly in the default browser)
+
+- Never mention Lebanon or the Lebanese border anywhere on the site, in any language (owner, Dec 18 2026). Say "the north and the center, all the way to Tel Aviv" for the service area.
