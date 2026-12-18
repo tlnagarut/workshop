@@ -776,7 +776,14 @@ const BLOCKS = {
       if (!project) { warn(`${k} page: no project folder ${ref.project}`); continue; }
       shown.push(...project.photos.filter((p) => !ref.match || p.src.split("/").pop().includes(ref.match)));
     }
-    const steps = list(`${k}.steps`).map((x) => `  <li>${esc(x)}</li>`);
+    // A step written "Design: send a photo…" reads as a heading and its text.
+    const steps = list(`${k}.steps`).map((x) => {
+      if (x && typeof x === "object") {
+        const [head, body] = Object.entries(x)[0];
+        return `  <li><strong>${esc(head)}:</strong> ${esc(body)}</li>`;
+      }
+      return `  <li>${esc(x)}</li>`;
+    });
     const grid = shown.length ? projectGrid({ slug: k, photos: shown }, 6, 2) : "";
     return [
       `<section class="section" id="${k}">`,
