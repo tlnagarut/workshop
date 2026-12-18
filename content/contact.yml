@@ -65,12 +65,15 @@ hours:
     opens: "09:00"
     closes: "14:00"
 
-# Where we deliver and install (owner: "Haifa and the north"). Given to
+# Where we deliver and install (owner: "Haifa and the north", and on Dec 18 2026: "Add Tel Aviv",
+# matching the Google Business Profile service area). Given to
 # Google in the business data. Not shown on project entries.
 areaServed:
   - Haifa
   - Haifa District
   - Northern District
+  - Central District
+  - Tel Aviv District
 
 # The site's public web address (used for links shared on social media, for
 # Google, sitemap.xml and robots.txt). Keep the slash at the end.
