@@ -65,8 +65,9 @@ hours:
     opens: "09:00"
     closes: "14:00"
 
-# Where we deliver and install (owner: "Haifa and the north", and on Dec 18 2026: "Add Tel Aviv",
-# matching the Google Business Profile service area). Given to
+# Where we deliver and install (owner: "Haifa and the north", and on Dec 18 2026: "Add Tel Aviv";
+# then: the north and the center, as far as Tel Aviv in every direction,
+# up to the Lebanon border, and farther if the client pays for delivery). Given to
 # Google in the business data. Not shown on project entries.
 areaServed:
   - Haifa
