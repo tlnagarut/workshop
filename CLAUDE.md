@@ -104,6 +104,12 @@ copy causes conflicts later.
   `robots.txt` —
   **generated** by `tools/build-pages.mjs` from the templates + `content/`.
   Never edit by hand.
+- **Kitchens and Wardrobes pages** (`kitchens.html`, `wardrobes.html`, and in
+  `he/` and `ru/`): one page per main service, built from
+  `templates/service.html`; text in `content/services.*.yml`, photos chosen in
+  `PAGES` in `tools/build-pages.mjs` (from `assets/projects/`). Added at the
+  owner's request (Dec 2026) so Google has a page for "מטבחים בהתאמה אישית"
+  and "ארונות קיר בהתאמה אישית". No town names in their photo captions.
 - `content/*.yml` — all text (`about.en.yml` / `about.he.yml` / `about.ru.yml`,
   `workshop.*.yml`), contact details, and the photo list. `content/home.yml`
   chooses the home page's photos (top photo, "What we make" cards, "Recent

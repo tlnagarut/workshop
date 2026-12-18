@@ -4,7 +4,8 @@
  * siteUrl in content/contact.yml). Run:
  *   node tools/build-pages.mjs        (invoked by build.sh and the deploy)
  *
- *   English: index.html, workshop.html, in-the-workshop.html, projects.html
+ *   English: index.html, workshop.html, in-the-workshop.html, projects.html,
+ *            kitchens.html, wardrobes.html
  *   Hebrew:  he/index.html, he/workshop.html, … (right-to-left)
  *   Russian: ru/index.html, ru/workshop.html, …
  *
@@ -17,6 +18,7 @@
  * Sources:
  *   content/about.en.yml, about.he.yml, about.ru.yml   site text (keys like hero.title)
  *   content/workshop.en.yml, .he.yml, .ru.yml          Workshop page (keys workshop.*)
+ *   content/services.en.yml, .he.yml, .ru.yml          Kitchens and Wardrobes pages
  *   content/contact.yml                      phones, email, address, links
  *   content/home.yml                         which photos the home page shows
  *   content/photos.yml + assets/img/photos/manifest.json   photos
@@ -42,6 +44,7 @@ const contact = loadYaml("content/contact.yml");
 const text = Object.fromEntries(["en", "he", "ru"].map((lang) => [lang, {
   ...flatten(loadYaml(`content/about.${lang}.yml`), "", {}),
   ...flatten(loadYaml(`content/workshop.${lang}.yml`), "workshop", {}),
+  ...flatten(loadYaml(`content/services.${lang}.yml`), "", {}),
 }]));
 const home = loadYaml("content/home.yml");
 const ruCaptions = existsSync(join(root, "content/photos.ru.yml")) ? loadYaml("content/photos.ru.yml") : {};
@@ -66,6 +69,14 @@ const PAGES = [
   { key: "workshop", template: "templates/workshop.html", out: "workshop.html", path: "workshop.html" },
   { key: "inWorkshop", template: "templates/in-the-workshop.html", out: "in-the-workshop.html", path: "in-the-workshop.html" },
   { key: "projects", template: "templates/projects.html", out: "projects.html", path: "projects.html" },
+  // One page per main service, for people who search "custom kitchens" or
+  // "ארונות קיר". photos: finished work from assets/projects/ (match = only
+  // the photo files whose names contain that word). No town names, as on
+  // the Projects page.
+  { key: "kitchens", template: "templates/service.html", out: "kitchens.html", path: "kitchens.html",
+    photos: [{ project: "house-2017", match: "kitchen" }] },
+  { key: "wardrobes", template: "templates/service.html", out: "wardrobes.html", path: "wardrobes.html",
+    photos: [{ project: "wardrobe-wall-2026" }, { project: "wardrobe-led-2024" }, { project: "wardrobes-hallway-2026" }] },
 ];
 
 // The language of the page being rendered (set by render()).
@@ -357,7 +368,7 @@ const BLOCKS = {
     const a = contact.address;
     const data = {
       "@context": "https://schema.org",
-      "@type": "LocalBusiness",
+      "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
       "@id": SITE + "#business",
       name: t("en", "nav.brand"),
       alternateName: t("he", "nav.brand"),
@@ -374,6 +385,18 @@ const BLOCKS = {
       },
       ...(contact.founder ? { founder: { "@type": "Person", name: contact.founder } } : {}),
       ...(contact.googleMaps ? { hasMap: contact.googleMaps } : {}),
+      // Opening hours and the area we work in (content/contact.yml).
+      ...(Array.isArray(contact.hours) && contact.hours.length ? {
+        openingHoursSpecification: contact.hours.map((h) => ({
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: String(h.days).split(/\s*,\s*/),
+          opens: h.opens,
+          closes: h.closes,
+        })),
+      } : {}),
+      ...(Array.isArray(contact.areaServed) && contact.areaServed.length ? {
+        areaServed: contact.areaServed.map((name) => ({ "@type": "AdministrativeArea", name })),
+      } : {}),
       sameAs: [contact.instagram, contact.googleMaps].filter(Boolean),
     };
     const json = JSON.stringify(data, null, 2).replace(/</g, "\\u003c");
@@ -501,7 +524,7 @@ const BLOCKS = {
       const size = ["big", "wide", "tall"].includes(card.size) ? ` svc__card--${card.size}` : "";
       const sizes = card.size === "big" ? "(min-width: 1024px) 600px, 80vw" : "(min-width: 1024px) 300px, 80vw";
       return [
-        `    <a class="svc__card frame${size}" href="projects.html#${project.slug}" data-reveal style="--i:${i}">`,
+        `    <a class="svc__card frame${size}" href="${esc(card.link || "projects.html#" + project.slug)}" data-reveal style="--i:${i}">`,
         `      <div class="svc__img" data-drift>${projectImg(photo, sizes)}</div>`,
         `      <span class="svc__chip" aria-hidden="true">${icon(rtl() ? "i-chip-l" : "i-chip-r")}</span>`,
         `      <div class="svc__txt"><h3>${esc(words[i].title)}</h3><p>${esc(words[i].text)}</p></div>`,
@@ -742,6 +765,41 @@ const BLOCKS = {
     return photoGrid("spray");
   },
 
+  // Kitchens / Wardrobes page: headline, how we work, photos of finished
+  // work (PAGES photos) and the WhatsApp / contact buttons.
+  "service-page"(page) {
+    const k = page.key;
+    const me = answerer();
+    const shown = [];
+    for (const ref of page.photos || []) {
+      const project = allProjects().find((p) => p.slug === ref.project);
+      if (!project) { warn(`${k} page: no project folder ${ref.project}`); continue; }
+      shown.push(...project.photos.filter((p) => !ref.match || p.src.split("/").pop().includes(ref.match)));
+    }
+    const steps = list(`${k}.steps`).map((x) => `  <li>${esc(x)}</li>`);
+    const grid = shown.length ? projectGrid({ slug: k, photos: shown }, 6, 2) : "";
+    return [
+      `<section class="section" id="${k}">`,
+      `  <div class="wrap">`,
+      `    <div class="sec-head">`,
+      `      <p class="eyebrow">${tr(`${k}.eyebrow`)}</p>`,
+      `      <h1 class="page-title">${tr(`${k}.title`)}</h1>`,
+      `      <p>${tr(`${k}.intro`)}</p>`,
+      `      <div class="tape"></div>`,
+      `    </div>`,
+      `    <h2 class="section-sub">${tr(`${k}.stepsTitle`)}</h2>`,
+      `    <ul class="fact-list">`,
+      ...steps.map((l) => "  " + l),
+      `    </ul>`,
+      `    <a class="btn" href="${waHref(me)}" target="_blank" rel="noopener">${icon("i-wa")} ${tr("whatsapp.cta")}</a>`,
+      `    <a class="btn btn--line" href="index.html#contact">${tr(`${k}.cta`)}</a>`,
+      ...(grid ? [`    <h2 class="section-sub">${tr(`${k}.photosTitle`)}</h2>`, grid.replace(/^/gm, "    ")] : []),
+      `    <a class="link-arrow" href="projects.html">${tr("home.allProjects")} ${arrow()}</a>`,
+      `  </div>`,
+      `</section>`,
+    ].join("\n");
+  },
+
   // "In the workshop": one heading + grid per section (section: in
   // photos.yml), in this order. The viewer still browses all of them.
   "process-photos"() {
@@ -794,6 +852,8 @@ const BLOCKS = {
     const links = [
       [isHome ? "#about" : "index.html#about", "nav.about"],
       [isHome ? "#services" : "index.html#services", "nav.services"],
+      ["kitchens.html", "nav.kitchens"],
+      ["wardrobes.html", "nav.wardrobes"],
       ["projects.html", "nav.projects"],
       ["workshop.html", "nav.workshop"],
       ["in-the-workshop.html", "nav.inWorkshop"],

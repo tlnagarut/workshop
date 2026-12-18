@@ -9,6 +9,7 @@
 #
 # cards:   the eight "What we make" photo cards, in the same order as
 #          home.cards in the text files. size: big / wide / tall / normal.
+#          link: where the card goes (default: its project on the Projects page).
 # gallery: the tiles under "Recent work". type decides which filter button
 #          shows the tile: kitchens / closets / furniture / commercial.
 #          Tapping a tile opens that project on the Projects page.
@@ -23,9 +24,11 @@ cards:
   - project: house-2017
     photo: 25-kitchen-island-tall-cabinets.jpg
     size: big
+    link: kitchens.html
   - project: wardrobe-wall-2026
     photo: 01-wardrobe-wall-tv-niche.jpg
     size: wide
+    link: wardrobes.html
   - project: tv-wall-unit-2024
     photo: 02-lit-shelf-tower.jpg
     size: normal

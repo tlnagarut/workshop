@@ -1,0 +1,46 @@
+# ============================================================================
+# Text for the Kitchens and Wardrobes pages (English). The Hebrew and Russian
+# files use the same keys. After editing, run:  ./build.sh
+# ============================================================================
+
+meta:
+  kitchensTitle: Custom Kitchens in Haifa – Designed, Made and Installed | TLnagarut
+  kitchensDescription: >
+    Custom kitchens from TLnagarut in Haifa: designed to your measurements, CNC-cut and edgebanded in our own workshop, fitted with Blum hardware, spray-finished and installed across Haifa and the north.
+  wardrobesTitle: Custom Built-in Wardrobes in Haifa | TLnagarut
+  wardrobesDescription: >
+    Custom built-in wardrobes and closets from TLnagarut in Haifa: floor to ceiling, with shelves, drawers, hanging space and LED lighting, made and installed by our own workshop.
+
+nav:
+  kitchens: Custom kitchens
+  wardrobes: Built-in wardrobes
+
+kitchens:
+  eyebrow: Kitchens
+  title: Custom kitchens in Haifa
+  intro: >
+    We design, make and install custom kitchens to the measurements of your home. All the work is done in our own workshop in Haifa, from the first drawing to the installation.
+  stepsTitle: How it works
+  steps:
+    - "Design: send a photo, a drawing or measurements, and we plan the kitchen together – base and wall units, an island, tall cabinets and drawers."
+    - "Making: the panels are cut on our CNC machine and edgebanded in our workshop."
+    - "Hardware: Blum drawers, hinges and lift systems."
+    - "Finishing: painted fronts are spray-finished in our own spray booth."
+    - "Installation: we deliver and install ourselves, across Haifa and the north."
+  cta: Tell us about your kitchen
+  photosTitle: A kitchen we made
+
+wardrobes:
+  eyebrow: Wardrobes
+  title: Custom built-in wardrobes in Haifa
+  intro: >
+    Built-in wardrobes and closets planned around your space – floor to ceiling, in a hallway, a bedroom or a laundry room. We make and install them ourselves.
+  stepsTitle: How it works
+  steps:
+    - "Planning: we plan the inside together – shelves, drawers, hanging rails and niches – around what you need to store."
+    - "Fronts: with or without handles, in the finish you choose."
+    - "Lighting: LED lighting inside the wardrobe and on the shelves, if you want it."
+    - "Hardware: Blum drawers and hinges."
+    - "Making and installation: everything is cut and assembled in our workshop, and we install across Haifa and the north."
+  cta: Tell us about your wardrobe
+  photosTitle: Wardrobes we made
